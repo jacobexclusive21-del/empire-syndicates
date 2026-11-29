@@ -2,9 +2,12 @@ services:
   - type: web
     name: empire-clip-finder-backend
     env: python
-    # Free plan CANNOT run 3 workers (0.1 CPU / 512 MB, 1 instance, sleeps).
-    # For real multi-buyer use: standard ($25/mo, 1 CPU / 2 GB, 2 workers)
-    # or pro ($85/mo, 2 CPU / 4 GB, 3-4 workers). Start free to test, then upgrade.
+    # Free plan launch: 1 worker only (0.1 CPU / 512 MB cannot run 3
+    # Whisper models at once — it would OOM/thrash). The queue still
+    # accepts many jobs and runs them one by one, no 503. For real
+    # multi-buyer use: standard ($25/mo, 1 CPU / 2 GB, 2 workers)
+    # or pro ($85/mo, 2 CPU / 4 GB, 3-4 workers) — raise MAX_WORKERS
+    # when the plan is upgraded.
     plan: free
     buildCommand: pip install -r requirements.txt && curl -sL https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp && chmod +x /usr/local/bin/yt-dlp
     startCommand: python server.py
@@ -12,9 +15,9 @@ services:
       - key: YT_DLP
         value: /usr/local/bin/yt-dlp
       - key: MAX_WORKERS
-        value: "3"
+        value: "1"
       - key: MAX_FFMPEG
-        value: "3"
+        value: "1"
       # Set these in the Render dashboard (never commit secrets):
       # DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, SECRET_KEY, ADMIN_TOKEN,
       # BACKEND_URL (https://empire-clip-finder-backend.onrender.com),
