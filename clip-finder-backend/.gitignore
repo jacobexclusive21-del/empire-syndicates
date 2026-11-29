@@ -1,0 +1,7 @@
+# Never deploy these to Render / GitHub
+venv/
+jobs/
+clipfinder.db
+__pycache__/
+*.pyc
+*.log
