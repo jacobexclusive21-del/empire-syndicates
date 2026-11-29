@@ -1,0 +1,7 @@
+venv/
+jobs/
+clipfinder.db
+__pycache__/
+*.pyc
+*.log
+.render-env.txt
